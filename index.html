@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Huế - Cẩm nang du lịch</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;}
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f7fa;
+            color: #222;}
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 60px;
+            z-index: 1000;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(8px);}
+
+        .logo {
+            color: white;
+            font-weight: 600;
+            letter-spacing: 2px;}
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            margin-left: 28px;
+            font-size: 14px;
+            transition: 0.3s;}
+
+        .nav-links a:hover {
+            opacity: 0.7;}
+        .hero {
+            height: 90vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;}
+
+        .hero img {
+            position: absolute;
+            width: 100%;
+            height: 85%;
+            object-fit: cover;
+            filter: brightness(70%);}
+
+        .hero-content {
+            position: relative;
+            color: white;
+            text-align: center;
+            z-index: 2;}
+
+        .hero-sub {
+            letter-spacing: 3px;
+            font-size: 14px;
+            margin-bottom: 10px;
+            opacity: 0.8;}
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 600;}
+        .tag-menu {
+            margin-top: -40px;
+            background: white;
+            border-radius: 20px;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 14px 18px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);}
+
+        .tag-menu button {
+            border: none;
+            background: #f1f3f6;
+            margin: 6px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.25s;}
+
+        .tag-menu button:hover {
+            background: #e0e6ef;}
+
+        .content {
+            max-width: 900px;
+            margin: 70px auto;
+            padding: 0 20px;
+            line-height: 1.8;}
+
+        .content h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 25px;
+            font-size: 34px;
+            color: #b22222;}
+
+        .content p {
+            margin-bottom: 16px;
+            font-size: 16px;
+            color: #444;}
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 28px;
+            padding: 60px;}
+
+        .card {
+            background: white;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: 0.35s;}
+
+        .card:hover {
+            transform: translateY(-8px);}
+
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;}
+
+        .card-body {
+            padding: 20px;}
+
+        .card-body h3 {
+            margin-bottom: 8px;}
+
+        .card-body p {
+            font-size: 14px;
+            color: #666;}
+        .image-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-top: 30px;
+            align-items: stretch;}
+
+        .image-row img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+            border-radius: 14px;
+            display: block;}
+        .image-layout-new {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 18px;
+            margin-top: 30px;
+            border: 3px solid #FFD700;
+            padding: 12px;
+            border-radius: 18px;
+            background: #fffbe6;}
+
+
+        .image-layout-new img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+            border: 2px solid #FFD700;}
+
+        .image-layout-new img:nth-child(1) {
+             grid-row: span 2;
+            min-height: 420px;}
+
+
+        .image-layout-new img:nth-child(2),
+        .image-layout-new img:nth-child(3) {
+            height: 200px;}
+
+.video-feature {
+    margin: 40px auto;
+    max-width: 900px;
+    text-align: center;}
+
+.video-feature video,
+.video-feature iframe {
+    width: 100%;
+    height: 500px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+
+.video-caption {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #666;
+    font-style: italic;}
+
+.food-slider{
+    width: 100%;
+    overflow-x: auto;
+    padding: 20px 0;
+
+    scroll-snap-type: x mandatory;}
+
+.food-track{
+    display: flex;
+    gap: 20px;
+    padding: 0 20px;}
+
+.food-track img{
+    width: 300px;
+    height: 200px;
+    object-fit: cover;
+
+    border-radius: 16px;
+    flex-shrink: 0;
+
+    scroll-snap-align: center;
+
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s;}
+
+.food-track img:hover{
+    transform: scale(1.05);}
+
+.tour-gallery{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 200px;
+    gap: 15px;
+    padding: 20px;}
+
+.tour-gallery img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 16px;
+    transition: transform 0.4s, box-shadow 0.4s;}
+
+.tour-gallery img:hover{
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);}
+
+
+.tour-gallery img.big{
+    grid-column: span 2;
+    grid-row: span 2;}
+
+.tour-gallery img.wide{
+    grid-column: span 2;}
+
+.feedback-box{
+max-width:700px;
+margin:60px auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.1);}
+
+.feedback-box h2{
+text-align:center;
+margin-bottom:20px;
+color:#b22222;
+font-family:'Playfair Display',serif;}
+
+.feedback-box input,
+.feedback-box textarea{
+width:100%;
+padding:12px;
+margin-bottom:15px;
+border-radius:10px;
+border:1px solid #ddd;
+font-family:'Poppins',sans-serif;
+font-size:14px;}
+
+.feedback-box textarea{
+min-height:120px;
+resize:vertical;}
+
+.feedback-box button{
+width:100%;
+padding:14px;
+border:none;
+border-radius:999px;
+background:#b22222;
+color:white;
+font-size:15px;
+cursor:pointer;
+transition:0.3s;}
+
+.feedback-box button:hover{
+background:#8b1a1a;}
+
+.feedback-success{
+display:none;
+margin-top:15px;
+text-align:center;
+color:green;
+font-weight:500;}
+
+
+
+
+        footer {
+            .footer-full {
+    width: 100vw; 
+    margin-left: calc(-50vw + 50%);
+    background: black;
+    color: white;
+    text-align: center;
+    padding: 40px 0;
+}
+
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 46px;}
+
+            .navbar {
+                padding: 16px 25px;}
+
+            .grid {
+                padding: 30px 20px;}}
+    </style>
+</head>
+
+<body>
+
+    <div class="navbar">
+        <div class="logo">TRAVEL GUIDE</div>
+        <div class="nav-links">
+            <a href="#">Trang chủ</a>
+            <a href="#">Khám phá</a>
+            <a href="#">Địa chỉ</a>
+            <a href="#">Liên hệ</a>
+        </div>
+    </div>
+
+    <section class="hero">
+        <img src="hue.jpg" alt="Hue">
+
+        <div class="hero-content">
+            <div class="hero-sub">CẨM NANG DU LỊCH</div>
+            <div class="hero-title">HUẾ</div>
+        </div>
+    </section>
+    <div class="tag-menu">
+<button onclick="goTo('mua-dep')">Huế mùa nào đẹp?</button>
+<button onclick="goTo('lang-nghe')">Làng nghề</button>
+<button onclick="goTo('kham-pha')">Khám phá</button>
+<button onclick="goTo('am-thuc')">Ẩm thực</button>
+<button onclick="goTo('tham-quan')">Tham quan</button>
+</div>
+    <section class="content" id="mua-dep">
+        <h2>Huế mùa nào đẹp?</h2>
+
+        <p>
+            Huế là thành phố di sản nổi tiếng với vẻ đẹp cổ kính, nhẹ nhàng và rất thơ mộng.
+            Mỗi mùa trong năm đều mang một nét đẹp riêng.
+        </p>
+
+        <p>
+            Thời điểm đẹp nhất để du lịch Huế thường từ tháng 3 đến tháng 4 khi thời tiết mát mẻ,
+            trời trong và ít mưa. Nếu thích biển, bạn có thể đi vào mùa hè từ tháng 6 đến tháng 8.
+        </p>
+    </section>
+    <section class="grid">
+        <div class="card">
+            <img src="dainoihue.jpg">
+            <div class="card-body">
+                <h3>Đại Nội Huế</h3>
+                <p>Quần thể di tích lịch sử nổi tiếng và là biểu tượng của Huế.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="songhuong.jpg">
+            <div class="card-body">
+                <h3>Sông Hương</h3>
+                <p>Dòng sông gắn liền với vẻ đẹp thơ mộng của thành phố Huế.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <img src="chuathienmu.jpg">
+            <div class="card-body">
+                <h3>Chùa Thiên Mụ</h3>
+                <p>Ngôi chùa cổ nổi tiếng nằm bên bờ sông Hương.</p>
+            </div>
+        </div>
+    </section>
+    <section class="content" id="lang-nghe">
+<h2>Làng nghề truyền thống</h2>
+
+
+<h3 style="color:#b22222; margin-top:20px;">Làng nghề làm hương Thủy Xuân</h3>
+
+
+<p>
+Làng nghề làm hương Thủy Xuân cách trung tâm thành phố Huế khoảng 7km về hướng Tây Nam. Tính đến hiện tại, Thủy Xuân đã có tuổi đơn hơn 700 niên đại. Nơi đây được xem là một trong các làng nghề truyền thống lâu đời nhất ở Huế – Việt Nam. 
+</p>
+
+
+<p>
+Có nhiều loại hương ở Thủy Xuân mà du khách có thể lựa chọn để mua về làm quà. Nổi bật nhất là hương trầm, hương quế, hương thơm tẩy mùi, hương dầu sả,… Du khách có thể dạo quanh các cửa hàng trên đường nhỏ để chọn mua cho mình một loại hương phù hợp nhất để làm quà tặng hay lưu niệm.
+</p>
+
+
+<div class="image-row">
+<img src="thuyxuan1.jpg" alt="thủy xuân 1">
+<img src="thuyxuan2.jpg" alt="thủy xuân 2">
+<img src="thuyxuan3.jpg" alt="thủy xuân 3">
+</div>
+
+
+</section>
+     <section class="content" id="lang-nghe">
+
+
+<h3 style="color:#b22222; margin-top:20px;">Làng nghề hoa giấy Thanh Tiên</h3>
+
+
+<p>
+Xuất hiện từ thế kỷ XVI-XIX, Làng nghề hoa giấy Thanh Tiên trở thành một trong những làng nghề truyền thống Huế bạn không nên bỏ qua một khi đã đặt tour làng nghề Huế. Làng nghề hoa giấy Thanh Tiên thuộc xã Phú Mậu, Phú Vang, tỉnh Thừa Thiên Huế, cách trung tâm thành phố 10 km. 
+</p>
+
+
+<p>
+Cứ vào thàng chạp hàng năm, Làng Thanh Tiên lại rộn rã với nghề làm hoa giấy. Bạn có thể lưu ý mốc thời gian này để đến đây trải nghiệm đúng dịp nhé! 
+</p>
+
+
+<div class="image-row">
+<img src="thanhtien1.jpg" alt="thanh tiên 1">
+<img src="thanhtien2.jpg" alt="thanh tiên 2">
+<img src="thanhtien3.jpg" alt="thanh tiên 3">
+</div>
+</section>
+<section class="content" id="kham-pha">
+<h2>Khám phá</h2>
+
+
+<h3 style="color:#b22222; margin-top:20px;">Rừng Rú Chá</h3>
+
+
+<p>
+Rừng ngập mặn nguyên sinh thuộc phá Tam Giang, làng Thuận Hòa, xã Hương Phong, thị xã Hương Trà. "Rú" nghĩa là rừng, còn "chá" là cây chá ở vùng ngập mặn. Nếu đến đây vào mùa thu bạn còn được chiêm ngưỡng màu vàng rực của những bông chá nở khắp rừng.</p>
+
+<p>Các bạn trẻ tới rừng Rú Chá rất thích thú chụp ảnh ở con đường bê tông sâu hun hút và hai hàng cây bao bọc. Từ trung tâm thành phố, bạn chạy theo quốc lộ 49 sẽ thấy bảng chỉ dẫn rẽ trái theo hướng cầu Tam Giang, đi thêm khoảng 4 km. Khách tham quan rừng Rú Chá không mất phí.
+</p>
+
+<h3 style="color:#b22222; margin-top:20px;">Vườn quốc gia Bạch Mã</h3>
+<p>Bạch Mã cách trung tâm khoảng 40 km, bạn có thể di chuyển bằng ôtô theo tour, gồm hướng dẫn viên địa phương, xe địa hình chuyên dụng và khách sạn qua đêm. Địa hình ở vườn quốc gia là đồi núi và sườn dốc nên rất khó đi. Hãy chuẩn bị thể lực nếu muốn trekking lên đỉnh Bạch Mã cao 1.450 m.</p>
+
+<p>Vườn quốc gia Bạch Mã là địa điểm lý tưởng mà nhiều khách du lịch dừng chân ngắm hoàng hôn. Tối đến, bạn nghỉ ngơi tại một villa cổ kiểu Pháp trong vườn quốc gia. Trong hành trình này, du khách có thể kết hợp ngắm sao đêm ở Bạch Mã.</p>
+<div class="image-layout-new">
+<img src="vuonquocgia.jpg" alt="vườn quốc gia">
+<img src="rucha1.jpg" alt="rú chá1">
+<img src="rucha2.jpg" alt="rú chá 2">
+</div>
+
+<section class="content" id="kham-pha">
+
+
+<h3 style="color:#b22222; margin-top:20px;">Phá Tam Giang</h3>
+
+
+<p>
+Hệ đầm phá Tam Giang - Cầu Hai có diện tích hơn 22.000 ha trải dài 68 km thuộc huyện Phong Điền, Quảng Điền, Phú Vang, Phú Lộc và thị xã Hương Trà. Đây là đầm phá nước lợ lớn nhất Đông Nam Á.</p>
+
+<p>Để ngắm bình minh ở phá Tam Giang, bạn cần xuất phát lúc 5h30, di chuyển khoảng 45 phút cho quãng đường khoảng 20 km. Đừng quên thử đặc sản từ tôm cá, trong đó phải kể đến bánh khoái cá kình. Đây là loại cá được bắt từ dưới phá và bán tại khu chợ gần đó. Thịt cá kình rất ngọt ăn cùng bánh khoái và nước mắm mặn sẽ khiến du khách nhớ mãi.
+</p>
+<div class="video-feature">
+    <video controls poster="phatamgiang.jpg">
+        <source src="phatamgiang.mp4" type="video/mp4">
+    </video>
+    <div class="video-caption">
+        Video: Sờn Lốp
+    </div>
+
+</div>
+<section class="content" id="am-thuc">
+<h2>Ẩm thực Huế</h2>
+
+
+<h3 style="color:#b22222; margin-top:20px;">Các món ăn đặc sản</h3>
+
+
+<p>
+Từ lâu ẩm thực Huế nổi tiếng đa dạng, tinh tế bởi người Huế quan niệm đồ ăn không chỉ ngon mà còn phải đẹp. Các món bạn nhất định phải thử khi du lịch Huế là bún bò, cơm hến, bánh canh, các loại bánh bèo, nậm, lọc, bánh ép, bánh ướt thịt nướng, chè... Mỗi món ăn chơi chỉ từ 7.000 - 20.000 đồng một suất, các món ăn no như bún bò, thịt luộc cuốn tôm, bún mắm, cơm niêu... có giá từ 30.000 đồng một suất. Vì đồ ăn Huế rẻ và ngon nên bạn chỉ cần dắt túi 100.000 - 300.000 đồng là có thể ăn no nê trong ngày.</p>
+
+<p>Các loại đồ uống, bạn có thể thử tào phớ, nước đậu nành, chè. Bột lọc heo quay là món chè chỉ ăn ở Huế mới ngon. Giá từ 15.000 đồng một cốc, ở nhiều quán vỉa hè, giá thành có thể rẻ hơn. Địa điểm nổi tiếng nhất là chè Mợ Tôn Đích ngay công viên Thương Bạc.
+</p>
+
+<div class="food-slider">
+
+    <div class="food-track">
+        <img src="bunbohue.jpg" alt="Bún bò Huế">
+        <img src="banhloc.jpg" alt="Bánh bèo">
+        <img src="comhen.jpg" alt="Cơm hến">
+        <img src="banhep.jpg" alt="Bánh ép">
+    </div>
+
+</div>
+<div class="food-slider">
+
+    <div class="food-track">
+        <img src="cheheoquay.jpg" alt="Chè heo quay">
+        <img src="chehue.jpg" alt="Chè huế">
+        <img src="taupho.jpg" alt="Tàu Phớ">
+        <img src="suadaunanh.jpg" alt="sữa đậu nành">
+    </div>
+
+</div>
+
+<section class="content" id="tham-quan">
+<h2>Tham quan</h2>
+
+
+<h3 style="color:#b22222; margin-top:20px;">Lăng Khải Định</h3>
+
+
+<p>
+Lăng Khải Định, còn gọi là Ứng Lăng (應陵) là lăng tẩm của Hoàng đế Khải Định (1885-1925), vị Hoàng đế thứ 12 Triều Nguyễn. Lăng tọa lạc tại núi Châu Chữ, phường Thủy Bằng, quận Thuận Hóa, thành phố Huế. Công trình kiến trúc này nằm trong quần thể di tích cố đô Huế, di sản thế giới đã được UNESCO công nhận từ năm 1993.</p>
+
+<h3 style="color:#b22222; margin-top:20px;">Lăng Minh Mạng</h3>
+
+<p>còn được gọi là Hiếu Lăng, lăng có cổng chính là Đại Hồng Môn, chỉ mở một lần để đưa quan tài của vua vào trong lăng. Sau đó, việc ra vào phải qua hai cổng phụ là Tả Hồng Môn và Hữu Hồng Môn. Lăng có khung cảnh thơ mộng và hữu tình, xen giữa các công trình kiến trúc cổ đều có hồ nước trong xanh, mùa hè sen nở thơm ngát.
+</p>
+<div class="tour-gallery">
+
+    <img src="langkhaidinh.jpg" class="big">
+    <img src="langkhaidinh2.jpg">
+    <img src="langkhaidinh3.jpg">
+    <img src="langminhmang.jpg" class="wide">
+    <img src="langminhmang2.jpg">
+</div>
+</section>
+<script>
+function goTo(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth",
+block:"start"
+});
+}
+</script>
+<section class="feedback-box" id="gop-y">
+<h2>Góp ý cho chúng tôi</h2>
+
+<form onsubmit="submitFeedback(event)">
+
+<input type="text" placeholder="Tên của bạn" required>
+
+<input type="email" placeholder="Email của bạn" required>
+
+<textarea placeholder="Nhập góp ý của bạn..." required></textarea>
+
+<button type="submit">Gửi góp ý</button>
+
+<div class="feedback-success" id="feedback-msg">
+✅ Cảm ơn bạn đã góp ý!
+</div>
+
+</form>
+</section>
+<script>
+function submitFeedback(e){
+e.preventDefault();
+
+document.getElementById("feedback-msg").style.display="block";
+
+setTimeout(()=>{
+document.getElementById("feedback-msg").style.display="none";
+e.target.reset();
+},3000);
+}
+</script>
+
+
+    <footer>
+        Thực hiện: Kỳ Anh - Thúy 12A3
+    </footer>
+
+</body>
+</html>
